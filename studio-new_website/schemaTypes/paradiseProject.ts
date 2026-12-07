@@ -84,6 +84,21 @@ export default defineType({
               title: 'Launch Date (shown when Coming Soon is on)',
               type: 'string',
             }),
+            defineField({
+              name: 'artistStatement',
+              title: 'Artist Statement',
+              type: 'text',
+            }),
+            defineField({
+              name: 'inspiration',
+              title: 'Inspiration',
+              type: 'text',
+            }),
+            defineField({
+              name: 'dedication',
+              title: 'Dedication',
+              type: 'text',
+            }),
           ],
           preview: {
             select: {title: 'name', media: 'image'},
