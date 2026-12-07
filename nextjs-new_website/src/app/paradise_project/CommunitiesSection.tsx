@@ -63,7 +63,7 @@ function CommunityActions({
 
 function CommunityDetails({ community, expanded }: { community: Community; expanded: boolean }) {
   const slug = community.slug.current;
-  const details: Partial<Record<keyof typeof COMMUNITY_DETAIL_LABELS, string>> = COMMUNITY_DETAILS[slug as CommunitySlug];
+  const details: Partial<Record<keyof typeof COMMUNITY_DETAIL_LABELS, string>> = COMMUNITY_DETAILS[slug as CommunitySlug] ?? {};
   const [activeSection, setActiveSection] = useState<keyof typeof COMMUNITY_DETAIL_LABELS>("artist");
   const detailsId = `community-details-${slug}`;
 
