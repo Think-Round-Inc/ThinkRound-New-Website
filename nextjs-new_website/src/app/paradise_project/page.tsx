@@ -1,7 +1,8 @@
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
 import { Cormorant_Infant, Cormorant_SC, Lato } from "next/font/google";
-import CommunitiesSection from "./CommunitiesSection";
+import Image from "next/image";
+import Link from "next/link";
 
 
 export const revalidate = 30;
@@ -44,14 +45,11 @@ export default async function ParadiseProjectPage() {
       : undefined;
     const communities = (data?.communities ?? []).map((community: {
       image?: { asset?: { _ref: string; _type: "reference" }; alt?: string };
-      slug?: { current?: string };
     }) => ({
       ...community,
       imageUrl: community.image?.asset?._ref
         ? urlFor(community.image).width(600).height(450).url()
-        : community.slug?.current === "indigenous"
-          ? "/indigenous-part-v.jpg"
-          : undefined,
+        : undefined,
     }));
 
     return (
@@ -309,7 +307,189 @@ export default async function ParadiseProjectPage() {
     className="absolute bottom-0 h-px"
   />
 </main>
-      <CommunitiesSection communities={communities} />
+      {/* Community Grid Section */}
+      <section
+  className="
+    bg-[#faf8f3]
+    w-full
+    py-16
+    lg:py-20
+    px-6
+    md:px-10
+    lg:px-16
+  "
+>
+        <div className="max-w-[114rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+
+{communities.map((community: {
+  name: string;
+  slug?: { current: string };
+  image?: { alt?: string };
+  imageUrl?: string;
+  paintingCount?: number;
+  familyCount?: number;
+}) => {
+  const slug = community.slug?.current;
+  const imageUrl = community.imageUrl;
+
+  if (!slug) return null;
+
+return (
+  <article
+    key={slug}
+    className="
+      group
+      border
+      border-black/10
+      bg-[#fffdf8]
+      rounded-lg
+      overflow-hidden
+      flex
+      flex-col
+      sm:flex-row
+      min-h-[17rem]
+      hover:shadow-lg
+      hover:-translate-y-1
+      transition-all
+      duration-300
+    "
+  >
+    {/* IMAGE */}
+    <div className="sm:w-[42%] p-3 lg:p-4">
+      <div className="w-full h-[15rem] sm:h-full overflow-hidden rounded-md bg-gray-100">
+        {imageUrl && (
+          <Image
+            src={imageUrl}
+            alt={community.image?.alt || community.name}
+            width={1200}
+            height={900}
+            className="
+              w-full
+              h-full
+              object-cover
+              block
+              transition-transform
+              duration-500
+              group-hover:scale-[1.03]
+            "
+          />
+        )}
+      </div>
+    </div>
+
+    {/* CONTENT */}
+    <div
+      className="
+        flex-1
+        p-6
+        lg:p-8
+        flex
+        flex-col
+        justify-center
+      "
+    >
+      <p
+        className={`
+          ${lato.className}
+          text-[0.7rem]
+          uppercase
+          tracking-[0.2em]
+          text-[#9b6c35]
+          mb-3
+        `}
+      >
+        Faith & Community
+      </p>
+
+      <h3
+        className={`
+          ${cormorantInfant.className}
+          text-[2.2rem]
+          lg:text-[2.8rem]
+          leading-none
+          text-black
+        `}
+      >
+        {community.name}
+      </h3>
+
+      <p
+        className={`
+          ${lato.className}
+          text-[0.95rem]
+          text-black/70
+          mt-4
+        `}
+      >
+        Explore families, traditions, culture and shared stories.
+      </p>
+
+      <div className="flex items-end justify-between mt-8">
+        <div className="flex items-center gap-5">
+          <div>
+            <p
+              className={`
+                ${cormorantInfant.className}
+                text-[1.5rem]
+                text-black
+                leading-none
+              `}
+            >
+              {community.paintingCount || "X"}
+            </p>
+
+            <p className={`${lato.className} text-[0.7rem] text-black/60 mt-1`}>
+              paintings
+            </p>
+          </div>
+
+          <div className="w-px h-10 bg-black/15" />
+
+          <div>
+            <p
+              className={`
+                ${cormorantInfant.className}
+                text-[1.5rem]
+                text-black
+                leading-none
+              `}
+            >
+              {community.familyCount || "X"}
+            </p>
+
+            <p className={`${lato.className} text-[0.7rem] text-black/60 mt-1`}>
+              families
+            </p>
+          </div>
+        </div>
+
+      </div>
+
+      <div className="mt-6 flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-center sm:gap-2">
+        <button
+          type="button"
+          className={`${lato.className} inline-flex h-10 w-full items-center justify-center rounded-full bg-[#E3E3E3] px-5 text-[17px] font-normal text-[#701A99] sm:w-[180px]`}
+        >
+          View Details
+        </button>
+        <Link
+          href={`/paradise_project/${slug}`}
+          aria-label={`Explore ${community.name} gallery`}
+          className={`${lato.className} inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#701A99] px-5 text-[17px] font-normal text-white sm:w-auto`}
+        >
+          Explore
+          <svg aria-hidden="true" className="h-3 w-2" viewBox="0 0 8 12" fill="none">
+            <path d="m1 1 5 5-5 5" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </Link>
+      </div>
+    </div>
+  </article>
+);
+})}
+
+         </div>
+      </section>
     </div>
   );
 }
