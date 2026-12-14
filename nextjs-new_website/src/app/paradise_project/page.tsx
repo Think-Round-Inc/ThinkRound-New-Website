@@ -465,17 +465,17 @@ return (
 
       </div>
 
-      <div className="mt-6 flex w-full flex-col gap-4 sm:flex-row sm:items-center sm:justify-center sm:gap-2">
+      <div className="mt-6 flex w-full flex-col gap-[16px] sm:flex-row sm:items-center sm:justify-center sm:gap-[8px]">
         <button
           type="button"
-          className={`${lato.className} inline-flex h-10 w-full items-center justify-center rounded-full bg-[#E3E3E3] px-5 text-[17px] font-normal text-[#701A99] sm:w-[180px]`}
+          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center rounded-full bg-[#E3E3E3] px-5 text-[17px] font-normal text-[#701A99] sm:w-[180px]`}
         >
           View Details
         </button>
         <Link
           href={`/paradise_project/${slug}`}
           aria-label={`Explore ${community.name} gallery`}
-          className={`${lato.className} inline-flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#701A99] px-5 text-[17px] font-normal text-white sm:w-auto`}
+          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center gap-2 rounded-full bg-[#701A99] px-5 text-[17px] font-normal text-white sm:w-auto`}
         >
           Explore
           <svg aria-hidden="true" className="h-3 w-2" viewBox="0 0 8 12" fill="none">
