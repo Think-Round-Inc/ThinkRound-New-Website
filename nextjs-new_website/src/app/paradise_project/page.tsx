@@ -335,9 +335,8 @@ export default async function ParadiseProjectPage() {
   if (!slug) return null;
 
 return (
-  <Link
+  <article
     key={slug}
-    href={`/paradise_project/${slug}`}
     className="
       group
       border
@@ -464,12 +463,30 @@ return (
           </div>
         </div>
 
-        
+      </div>
+
+      <div className="mt-6 flex w-full flex-col gap-[16px] sm:flex-row sm:items-center sm:justify-center sm:gap-[8px]">
+        <button
+          type="button"
+          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center rounded-full bg-[#E3E3E3] px-5 text-[17px] font-normal text-[#701A99] sm:w-[180px]`}
+        >
+          View Details
+        </button>
+        <Link
+          href={`/paradise_project/${slug}`}
+          aria-label={`Explore ${community.name} gallery`}
+          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center gap-2 rounded-full bg-[#701A99] px-5 text-[17px] font-normal text-white sm:w-auto`}
+        >
+          Explore
+          <svg aria-hidden="true" className="h-3 w-2" viewBox="0 0 8 12" fill="none">
+            <path d="m1 1 5 5-5 5" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </Link>
       </div>
     </div>
-  </Link>
+  </article>
 );
-})}           
+})}
 
          </div>
       </section>
