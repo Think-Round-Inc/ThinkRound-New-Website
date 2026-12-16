@@ -83,7 +83,7 @@ describe("Navbar mobile menu", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /about/i }));
 
-    expect(screen.getByRole("dialog", { name: "Mobile submenu" }))
+    expect(screen.getByRole("dialog", { name: /mobile submenu/i }))
       .toBeTruthy();
 
     fireEvent.click(screen.getByRole("link", { name: "About Us" }));

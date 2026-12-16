@@ -624,3 +624,10 @@ img {
     height: 160px;
   }
 }
+
+/* Desktop font scaling */
+@media (min-width: 1280px) and (max-width: 1920px) {
+  html {
+    font-size: calc(100vw / 120);
+  }
+}

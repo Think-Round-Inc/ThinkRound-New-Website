@@ -17,7 +17,7 @@ describe("Modal", () => {
       <Modal
         title="Success"
         message="Your form was submitted successfully."
-        textColor="green"
+        tone="success"
         onClose={vi.fn()}
       />
     );
@@ -38,7 +38,7 @@ describe("Modal", () => {
       <Modal
         title="Error"
         message="Something went wrong."
-        textColor="red"
+        tone="error"
         onClose={handleClose}
       />
     );
