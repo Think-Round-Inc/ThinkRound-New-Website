@@ -33,7 +33,10 @@ export default async function ParadiseProjectPage() {
       familyCount,
       paintingCount,
       comingSoon,
-      launchDate
+      launchDate,
+      artistStatement,
+      inspiration,
+      dedication
     }
   }`;
 

@@ -19,9 +19,20 @@ type Community = {
   imageUrl?: string;
   paintingCount?: number;
   familyCount?: number;
-  comingSoon?: boolean;
+    comingSoon?: boolean;
   launchDate?: string;
+  artistStatement?: string;
+  inspiration?: string;
+  dedication?: string;
 };
+
+// Sections whose text now comes from Sanity. Press Releases and Sponsors
+// still come from communityDetails.ts until the content decision is made.
+const SANITY_SECTION_FIELDS = {
+  artist: "artistStatement",
+  inspiration: "inspiration",
+  dedication: "dedication",
+} as const;
 
 type Props = {
   communities: Community[];
@@ -96,7 +107,9 @@ function CommunityDetails({ community, expanded }: { community: Community; expan
           {COMMUNITY_DETAIL_LABELS[activeSection]}
         </h4>
         <p className={`${lato.className} mt-3 whitespace-pre-line text-base leading-7 text-[#352F39]`}>
-          {details[activeSection] || "Details coming soon."}
+                    {(activeSection in SANITY_SECTION_FIELDS
+            ? community[SANITY_SECTION_FIELDS[activeSection as keyof typeof SANITY_SECTION_FIELDS]]
+            : details[activeSection]) || "Details coming soon."}
         </p>
       </div>
     </div>
