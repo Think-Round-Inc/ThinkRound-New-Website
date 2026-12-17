@@ -322,8 +322,7 @@ export default async function ParadiseProjectPage() {
     lg:px-16
   "
 >
-        <div className="max-w-[114rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-
+        <div className="max-w-[114rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
 {communities.map((community: {
   name: string;
   slug?: { current: string };
