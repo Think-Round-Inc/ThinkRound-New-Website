@@ -2,7 +2,7 @@ import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
 import { Cormorant_Infant, Cormorant_SC, Lato } from "next/font/google";
 import Image from "next/image";
-import Link from "next/link";
+import CommunityActions from "./CommunityActions";
 
 
 export const revalidate = 30;
@@ -34,7 +34,10 @@ export default async function ParadiseProjectPage() {
       familyCount,
       paintingCount,
       comingSoon,
-      launchDate
+      launchDate,
+      artistStatement,
+      inspiration,
+      dedication
     }
   }`;
 
@@ -319,8 +322,7 @@ export default async function ParadiseProjectPage() {
     lg:px-16
   "
 >
-        <div className="max-w-[114rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-
+        <div className="max-w-[114rem] mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
 {communities.map((community: {
   name: string;
   slug?: { current: string };
@@ -328,6 +330,9 @@ export default async function ParadiseProjectPage() {
   imageUrl?: string;
   paintingCount?: number;
   familyCount?: number;
+  artistStatement?: string;
+  inspiration?: string;
+  dedication?: string;
 }) => {
   const slug = community.slug?.current;
   const imageUrl = community.imageUrl;
@@ -465,24 +470,13 @@ return (
 
       </div>
 
-      <div className="mt-6 flex w-full flex-col gap-[16px] sm:flex-row sm:items-center sm:justify-center sm:gap-[8px]">
-        <button
-          type="button"
-          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center rounded-full bg-[#E3E3E3] px-5 text-[17px] font-normal text-[#701A99] sm:w-[180px]`}
-        >
-          View Details
-        </button>
-        <Link
-          href={`/paradise_project/${slug}`}
-          aria-label={`Explore ${community.name} gallery`}
-          className={`${lato.className} inline-flex h-[40px] w-full items-center justify-center gap-2 rounded-full bg-[#701A99] px-5 text-[17px] font-normal text-white sm:w-auto`}
-        >
-          Explore
-          <svg aria-hidden="true" className="h-3 w-2" viewBox="0 0 8 12" fill="none">
-            <path d="m1 1 5 5-5 5" stroke="currentColor" strokeWidth="2" />
-          </svg>
-        </Link>
-      </div>
+      <CommunityActions
+        slug={slug}
+        name={community.name}
+        artistStatement={community.artistStatement}
+        inspiration={community.inspiration}
+        dedication={community.dedication}
+      />
     </div>
   </article>
 );
